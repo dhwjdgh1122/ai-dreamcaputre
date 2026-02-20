@@ -1,166 +1,264 @@
-:root {
-    --background-color: #f0f2f5;
-    --card-background-color: #ffffff;
-    --text-color: #333333;
-    --primary-color: #007bff;
-    --primary-hover-color: #0056b3;
-    --number-bg-color: #e9ecef;
-    --input-border-color: #ced4da;
-    --input-focus-border-color: #80bdff;
-    --noise-opacity: 0.05;
-    --success-color: #28a745;
-    --error-color: #dc3545;
-}
-
-[data-theme="dark"] {
-    --background-color: #1a1a1a;
-    --card-background-color: #2c2c2c;
-    --text-color: #f0f2f5;
-    --primary-color: #4dabf7;
-    --primary-hover-color: #1c7ed6;
-    --number-bg-color: #444444;
-    --input-border-color: #555;
-    --input-focus-border-color: #4dabf7;
-    --noise-opacity: 0.02;
-}
-
+/* 전체 폰트 및 기본 스타일 */
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Align to the top */
-    min-height: 100vh;
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #121212; /* 다크 모드 배경 */
+    color: #f0f0f0; /* 밝은 텍스트 */
     margin: 0;
-    padding-top: 2rem;
-    transition: background-color 0.3s, color 0.3s;
-    position: relative;
+    line-height: 1.6;
 }
 
-body::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('data:image/svg+xml,...');
-    opacity: var(--noise-opacity);
-    pointer-events: none;
-    z-index: -1;
+a {
+    color: #bb86fc; /* 강조색 (보라) */
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
+a:hover {
+    color: #f0f0f0;
+}
+
+/* 공통 레이아웃 */
 .container {
     width: 90%;
-    max-width: 500px;
-    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
+.main-content {
+    padding: 40px 0;
 }
 
-header h1 {
-    font-size: 2rem;
-    font-weight: 700;
+/* 헤더 및 내비게이션 */
+header nav ul {
+    list-style: none;
     margin: 0;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-/* Theme Switch Styles */
-.theme-switch-wrapper { display: flex; align-items: center; }
-.theme-switch { position: relative; display: inline-block; width: 50px; height: 25px; }
-.theme-switch input { opacity: 0; width: 0; height: 0; }
-.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 25px; }
-.slider:before { position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
-input:checked + .slider { background-color: var(--primary-color); }
-input:checked + .slider:before { transform: translateX(25px); }
-
-/* Card Styles */
-.lotto-card, .history-card, .contact-card, .comments-card {
-    background-color: var(--card-background-color);
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05), 0 6px 6px rgba(0,0,0,0.07);
-    transition: background-color 0.3s, box-shadow 0.3s;
+header nav li {
+    margin: 0 15px;
 }
 
-/* Lotto Card specific */
-.lotto-numbers { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 2rem; }
-.number { background-color: var(--number-bg-color); border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: 600; color: var(--text-color); transition: all 0.3s; animation: fadeIn 0.5s forwards; opacity: 0; }
-@keyframes fadeIn { to { opacity: 1; } }
+header nav a {
+    font-size: 1em;
+    font-weight: 500;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
 
-#generate-btn {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    width: 100%;
-    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
-    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+header nav a:hover, header nav a.active {
+    border-bottom-color: #bb86fc; /* 활성/호버 시 밑줄 */
+    color: #fff;
 }
-#generate-btn:hover { background-color: var(--primary-hover-color); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3); }
 
-/* History Card specific */
-.history-card h2 { margin-top: 0; margin-bottom: 1rem; font-size: 1.5rem; }
-#history-list { list-style: none; padding: 0; margin: 0; max-height: 150px; overflow-y: auto; }
-#history-list li { padding: 0.75rem 0; border-bottom: 1px solid var(--number-bg-color); font-size: 1rem; }
-#history-list li:last-child { border-bottom: none; }
-
-/* Contact Form Styles */
-.contact-card h2, .comments-card h2 {
-     margin-top: 0; margin-bottom: 1rem; font-size: 1.5rem; 
-}
-.form-group { margin-bottom: 1rem; }
-.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
-.form-group input, .form-group textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--input-border-color);
-    border-radius: 8px;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: inherit;
-    font-size: 1rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-.form-group input:focus, .form-group textarea:focus {
-    outline: none;
-    border-color: var(--input-focus-border-color);
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
-}
-.contact-card button {
-    width: 100%;
-    padding: 1rem;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-.contact-card button:hover { background-color: var(--primary-hover-color); }
-
-#form-status {
-    margin-top: 1rem;
+/* 프리미엄 프로모션 섹션 */
+.premium-promo-section {
+    background: radial-gradient(ellipse at center, #2e233d, #121212); /* 은은한 보라색 배경 효과 */
+    padding: 60px 0;
     text-align: center;
-    font-weight: 600;
-}
-#form-status.success { color: var(--success-color); }
-#form-status.error { color: var(--error-color); }
-
-/* Comments Card specific */
-#disqus_thread {
-    margin-top: 1rem;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    margin: 40px 0;
 }
 
+.premium-promo-section h2 {
+    font-size: 2.5em;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.premium-promo-section p {
+    font-size: 1.2em;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto 30px auto; /* 좌우 auto로 가운데 정렬 */
+}
+
+
+/* 푸터 */
+footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+    padding: 30px 5%;
+    text-align: center;
+    margin-top: 60px;
+}
+
+/* 카드 스타일 (블로그, 사전 등) */
+.card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(187, 134, 252, 0.3);
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+    background-color: #bb86fc;
+    color: #121212;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #a062f8;
+    transform: scale(1.05);
+    color: #121212;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ccc;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    border: 1px solid #555;
+    cursor: not-allowed;
+}
+
+/* AI 분석기 업그레이드 프롬프트 */
+.upgrade-prompt {
+    margin-top: 40px;
+    padding: 30px;
+    background-color: rgba(187, 134, 252, 0.1); /* 연한 강조색 배경 */
+    border: 1px solid #bb86fc;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.upgrade-prompt h3 {
+    font-size: 1.8em;
+    color: #bb86fc;
+    margin-top: 0;
+}
+
+.upgrade-prompt p {
+    font-size: 1.1em;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* --- 요금제 페이지 (pricing.html) 스타일 --- */
+
+.pricing-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.pricing-hero h1 {
+    font-size: 3em;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.pricing-hero p {
+    font-size: 1.2em;
+    color: #ccc;
+    margin-bottom: 60px;
+}
+
+.pricing-plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.plan {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.plan h2 {
+    font-size: 2em;
+    color: #bb86fc;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.plan .price {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.plan .price span {
+    font-size: 0.5em;
+    font-weight: normal;
+    color: #ccc;
+}
+
+.plan .features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+    text-align: left;
+    flex-grow: 1; /* 버튼을 하단에 고정 */
+}
+
+.plan .features li {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+.premium-plan {
+    border: 2px solid #bb86fc; /* 프리미엄 플랜 강조 */
+    transform: scale(1.05);
+    position: relative;
+    box-shadow: 0 10px 40px rgba(187, 134, 252, 0.2);
+}
+
+.recommended-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #bb86fc;
+    color: #121212;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+    .pricing-plans {
+        grid-template-columns: 1fr; /* 모바일에서는 1열로 */
+    }
+    .premium-plan {
+        transform: scale(1); /* 모바일에서는 확대 효과 제거 */
+    }
+}

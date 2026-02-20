@@ -1,97 +1,78 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // --- DOM Selections ---
-    const generateBtn = document.getElementById('generate-btn');
-    const lottoNumbersContainer = document.querySelector('.lotto-numbers');
-    const numberSpans = lottoNumbersContainer.querySelectorAll('.number');
-    const historyList = document.getElementById('history-list');
-    const themeToggle = document.getElementById('checkbox');
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
 
-    // --- Lotto Generation Logic ---
-    const generateNumbers = () => {
-        numberSpans.forEach(span => {
-            span.style.animation = 'none';
-            span.textContent = '';
-        });
-        const numbers = new Set();
-        while (numbers.size < 6) {
-            numbers.add(Math.floor(Math.random() * 45) + 1);
+    // --- 공통 기능: 네비게이션 활성 상태 표시 ---
+    const navLinks = document.querySelectorAll('.main-nav a');
+    const currentPage = window.location.pathname.split('/').pop();
+
+    navLinks.forEach(link => {
+        // href 속성이 현재 페이지와 일치하거나, 홈 페이지(index.html 또는 "")일 경우 active 클래스 추가
+        const linkHref = link.getAttribute('href');
+        if (linkHref === currentPage || (currentPage === '' && linkHref === 'index.html')) {
+            link.classList.add('active');
         }
-        const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
-        void lottoNumbersContainer.offsetHeight; 
-        sortedNumbers.forEach((number, index) => {
-            const span = numberSpans[index];
-            span.style.animation = '';
-            span.textContent = number;
-            span.style.animation = `fadeIn 0.5s forwards ${index * 0.1 + 0.1}s`;
-        });
-        updateHistory(sortedNumbers);
-    };
-
-    const updateHistory = (numbers) => {
-        const newHistoryItem = document.createElement('li');
-        newHistoryItem.textContent = numbers.join(', ');
-        historyList.prepend(newHistoryItem);
-    };
-
-    // --- Theme Switch Logic ---
-    const setAppTheme = (theme) => {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-        themeToggle.checked = theme === 'dark';
-    };
-
-    themeToggle.addEventListener('change', () => {
-        const newTheme = themeToggle.checked ? 'dark' : 'light';
-        setAppTheme(newTheme);
     });
 
-    const currentTheme = localStorage.getItem('theme') || 
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setAppTheme(currentTheme);
+    // --- AI 분석기 페이지 스크립트 ---
+    if (document.getElementById('analyze-button')) {
+        const dreamInput = document.getElementById('dream-input');
+        const analyzeButton = document.getElementById('analyze-button');
+        const resultContainer = document.getElementById('result-container');
+        const resultText = document.getElementById('result-text');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const upgradePrompt = document.getElementById('upgrade-prompt');
 
-    // --- Contact Form Logic (Formspree) ---
-    async function handleFormSubmit(event) {
-        event.preventDefault();
-        const form = event.target;
-        const data = new FormData(form);
-        
-        formStatus.textContent = '전송 중...';
-        formStatus.className = '';
+        const FREE_ANALYSIS_LIMIT = 3;
 
-        try {
-            const response = await fetch(form.action, {
-                method: form.method,
-                body: data,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
+        // 페이지 로드 시, 사용자의 분석 횟수 확인 및 UI 상태 결정
+        const checkAnalysisCount = () => {
+            let analysisCount = parseInt(localStorage.getItem('analysisCount') || '0');
 
-            if (response.ok) {
-                formStatus.textContent = "메시지가 성공적으로 전송되었습니다!";
-                formStatus.className = 'success';
-                form.reset();
-            } else {
-                response.json().then(data => {
-                    if (Object.hasOwn(data, 'errors')) {
-                        formStatus.textContent = data["errors"].map(error => error["message"]).join(", ");
-                    } else {
-                        formStatus.textContent = "메시지 전송에 실패했습니다.";
-                    }
-                    formStatus.className = 'error';
-                })
+            if (analysisCount >= FREE_ANALYSIS_LIMIT) {
+                dreamInput.disabled = true;
+                dreamInput.placeholder = '무료 분석 횟수를 모두 사용하셨습니다. 프리미엄 플랜을 이용해주세요.';
+                analyzeButton.disabled = true;
+                analyzeButton.textContent = '업그레이드 필요';
+                upgradePrompt.style.display = 'block';
+                resultContainer.style.display = 'none';
             }
-        } catch (error) {
-            formStatus.textContent = "메시지 전송 중 오류가 발생했습니다.";
-            formStatus.className = 'error';
-        }
+        };
+
+        analyzeButton.addEventListener('click', () => {
+            const dream = dreamInput.value;
+            let analysisCount = parseInt(localStorage.getItem('analysisCount') || '0');
+
+            if (analysisCount >= FREE_ANALYSIS_LIMIT) {
+                checkAnalysisCount(); // 혹시 모를 상황에 대비해 다시 한번 체크
+                return;
+            }
+
+            if (!dream.trim()) {
+                alert('꿈 내용을 입력해주세요.');
+                return;
+            }
+
+            loadingIndicator.style.display = 'block';
+            resultContainer.style.display = 'none';
+
+            // 목업 기능으로 분석 결과 표시
+            setTimeout(() => {
+                const mockAnalysis = "이것은 AI가 생성한 꿈 분석 결과의 예시입니다. 더 깊고 개인화된 분석을 원하신다면 프리미엄 플랜을 고려해보세요. 입력하신 내용: " + dream;
+                
+                loadingIndicator.style.display = 'none';
+                resultText.textContent = mockAnalysis;
+                resultContainer.style.display = 'block';
+
+                // 분석 횟수 증가 및 저장
+                analysisCount++;
+                localStorage.setItem('analysisCount', analysisCount);
+
+                // 횟수 체크 및 UI 업데이트
+                checkAnalysisCount();
+
+            }, 1500);
+        });
+
+        // 페이지가 처음 로드될 때 실행
+        checkAnalysisCount();
     }
-
-    contactForm.addEventListener("submit", handleFormSubmit);
-
-    // --- Initializations ---
-    generateBtn.addEventListener('click', generateNumbers);
-    generateNumbers(); // Generate initial numbers on load
 });

@@ -3,82 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>로또 번호 생성기</title>
+    <title>AI 드림캐쳐 - 당신의 꿈을 해석하고 의미를 찾아보세요</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>로또 번호 생성기</h1>
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch" for="checkbox">
-                    <input type="checkbox" id="checkbox" />
-                    <div class="slider round"></div>
-                </label>
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">AI 드림캐쳐</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html" class="active">홈</a></li>
+                <li><a href="dream-dictionary.html">꿈 상징 사전</a></li>
+                <li><a href="ai-analyzer.html">AI 꿈 분석</a></li>
+                <li><a href="blog.html">블로그</a></li>
+                <li><a href="pricing.html">요금제</a></li>
+                <li><a href="about.html">소개</a></li>
+                <li><a href="contact.html">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>당신의 무의식이 보내는 신호, 꿈</h1>
+            <p>AI 드림캐쳐와 함께 어젯밤 꿈의 의미를 탐험하고<br>자신에 대한 더 깊은 이해를 시작하세요.</p>
+            <a href="ai-analyzer.html" class="btn-primary">지금 바로 꿈 분석하기</a>
+        </section>
+
+        <section class="premium-promo-section">
+            <div class="container">
+                <h2>프리미엄 플랜으로 더 깊은 분석을 경험하세요</h2>
+                <p>광고 없이, 모든 콘텐츠에 무제한으로 접근하고, AI 심층 분석을 통해 꿈의 의미를 완벽하게 파헤쳐 보세요.</p>
+                <a href="pricing.html" class="btn-primary">프리미엄 플랜 자세히 보기</a>
             </div>
-        </header>
-        <main>
-            <div class="lotto-card">
-                <div class="lotto-numbers">
-                    <span class="number"></span>
-                    <span class="number"></span>
-                    <span class="number"></span>
-                    <span class="number"></span>
-                    <span class="number"></span>
-                    <span class="number"></span>
-                </div>
-                <button id="generate-btn">번호 생성</button>
+        </section>
+
+        <section class="featured-articles">
+            <h2>최신 꿈 이야기</h2>
+            <div class="article-grid">
+                <article class="card">
+                    <img src="images/snake_dream.jpg" alt="뱀 꿈 관련 이미지">
+                    <h3>뱀 꿈 해몽, 길몽일까 흉몽일까?</h3>
+                    <p>뱀은 풍요와 지혜, 혹은 위험과 유혹 등 다양한 의미를 상징합니다. 뱀의 색깔, 행동, 상황에 따라 달라지는 의미를 자세히 알아보세요.</p>
+                    <a href="dream-dictionary/snake-dream.html">더 읽어보기 &rarr;</a>
+                </article>
+                <article class="card">
+                    <img src="images/flying_dream.jpg" alt="나는 꿈 관련 이미지">
+                    <h3>자유롭게 하늘을 나는 꿈</h3>
+                    <p>하늘을 나는 꿈은 해방감, 성공, 새로운 가능성을 의미하는 대표적인 길몽입니다. 당신의 삶에 어떤 긍정적 변화가 찾아올까요?</p>
+                    <a href="dream-dictionary/flying-dream.html">더 읽어보기 &rarr;</a>
+                </article>
+                <article class="card">
+                    <img src="images/falling_dream.jpg" alt="떨어지는 꿈 관련 이미지">
+                    <h3>절벽에서 떨어지는 꿈, 불안의 신호?</h3>
+                    <p>추락하는 꿈은 통제력 상실에 대한 두려움이나 현실의 불안감을 반영할 수 있습니다. 꿈이 보내는 경고에 귀를 기울여 보세요.</p>
+                    <a href="dream-dictionary/falling-dream.html">더 읽어보기 &rarr;</a>
+                </article>
             </div>
-            <div class="history-card">
-                <h2>생성 기록</h2>
-                <ul id="history-list"></ul>
-            </div>
-            <div class="contact-card">
-                <h2>제휴 문의</h2>
-                <form id="contact-form" action="https://formspree.io/f/mreakeqg" method="POST">
-                    <div class="form-group">
-                        <label for="name">이름</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">이메일</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">문의 내용</label>
-                        <textarea id="message" name="message" rows="4" required></textarea>
-                    </div>
-                    <button type="submit">보내기</button>
-                </form>
-                <p id="form-status"></p>
-            </div>
-            <div class="comments-card">
-                <h2>댓글</h2>
-                <div id="disqus_thread"></div>
-            </div>
-        </main>
-    </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AI 드림캐쳐. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="privacy.html">개인정보처리방침</a></li>
+                    <li><a href="about.html">서비스 소개</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
     <script src="main.js"></script>
-    <script>
-        /**
-        *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-        *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-        /*
-        var disqus_config = function () {
-        this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-        this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-        };
-        */
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-        s.src = 'https://productbuilder-9xhpj7cccf.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 꿈 분석 - AI 드림캐쳐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">AI 드림캐쳐</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="dream-dictionary.html">꿈 상징 사전</a></li>
+                <li><a href="ai-analyzer.html" class="active">AI 꿈 분석</a></li>
+                <li><a href="blog.html">블로그</a></li>
+                <li><a href="pricing.html">요금제</a></li>
+                <li><a href="about.html">소개</a></li>
+                <li><a href="contact.html">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="page-header">
+            <h1>AI 꿈 분석기</h1>
+            <p>어젯밤 꾼 꿈을 입력하고 AI의 해석을 즉시 받아보세요.</p>
+        </section>
+
+        <section class="analyzer-section">
+            <div class="container">
+                <textarea id="dream-input" placeholder="여기에 꿈 내용을 자세하게 적어주세요..."></textarea>
+                <button id="analyze-button">꿈 분석하기</button>
+                <div id="loading-indicator" style="display: none;">분석 중...</div>
+                <div id="result-container">
+                    <h3>AI 분석 결과:</h3>
+                    <p id="result-text"></p>
+                </div>
+                <div id="upgrade-prompt" class="upgrade-prompt" style="display: none;">
+                    <h3>더 많은 분석을 원하시나요?</h3>
+                    <p>무료 분석 횟수를 모두 사용하셨습니다. 프리미엄으로 업그레이드하고 무제한 심층 분석을 경험해보세요.</p>
+                    <a href="pricing.html" class="btn-primary">프리미엄 플랜 보러가기</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AI 드림캐쳐. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="privacy.html">개인정보처리방침</a></li>
+                    <li><a href="about.html">서비스 소개</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
