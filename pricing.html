@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>요금제 - AI 꿈 해몽</title>
+    <title>요금제 - AI 드림캐쳐</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav>
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html">AI 드림캐쳐</a>
+        </div>
+        <nav class="main-nav">
             <ul>
                 <li><a href="index.html">홈</a></li>
                 <li><a href="dream-dictionary.html">꿈 상징 사전</a></li>
@@ -21,46 +24,86 @@
         </nav>
     </header>
 
-    <main class="pricing-page">
-        <section class="pricing-hero">
-            <h1>프리미엄 플랜으로 꿈의 세계를 더 깊이 탐험하세요</h1>
-            <p>AI 심층 분석과 프리미엄 콘텐츠로 꿈의 의미를 완전히 해독하세요.</p>
-        </section>
+    <main class="main-content pricing-page">
+        <div class="page-header">
+            <h1>당신에게 맞는 플랜을 선택하세요</h1>
+            <p>AI 드림캐쳐의 모든 기능을 잠금 해제하고, 꿈의 세계를 더 깊이 탐험해보세요.</p>
+        </div>
 
-        <section class="pricing-plans">
-            <div class="plan free-plan">
-                <h2>무료</h2>
-                <p class="price">₩0<span>/월</span></p>
-                <ul class="features">
-                    <li>✓ 기본 AI 꿈 분석</li>
-                    <li>✓ 일부 꿈 상징 아티클 접근</li>
-                    <li>✓ 광고 포함</li>
-                </ul>
-                <button class="btn-secondary" disabled>현재 플랜</button>
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="price-card">
+                <div class="card-header">
+                    <h3>Free</h3>
+                    <p class="price">&#x20A9;0<span>/ 평생</span></p>
+                </div>
+                <div class="card-body">
+                    <p>AI 드림캐쳐의 핵심 기능을 체험해보세요.</p>
+                    <ul>
+                        <li><span class="check-icon">✔</span> 기본 AI 꿈 분석 (일 3회)</li>
+                        <li><span class="check-icon">✔</span> 꿈 상징 사전 검색</li>
+                        <li><span class="check-icon">✔</span> 커뮤니티 블로그 접근</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-secondary" disabled>현재 플랜</button>
+                </div>
             </div>
 
-            <div class="plan premium-plan">
-                <div class="recommended-badge">추천</div>
-                <h2>프리미엄</h2>
-                <p class="price">₩9,900<span>/월</span></p>
-                <ul class="features">
-                    <li>✓ AI 심층 분석 무제한</li>
-                    <li>✓ 모든 꿈 상징 아티클 접근</li>
-                    <li>✓ 프리미엄 전용 블로그 콘텐츠</li>
-                    <li>✓ 광고 없는 쾌적한 환경</li>
-                    <li>✓ (출시 예정) 꿈 일기 및 통계</li>
-                </ul>
-                <button class="btn-primary">프리미엄 시작하기</button>
+            <!-- Pro Plan -->
+            <div class="price-card recommended">
+                <div class="card-header">
+                    <span class="recommended-badge">추천</span>
+                    <h3>Pro</h3>
+                    <p class="price">&#x20A9;9,900<span>/ 월</span></p>
+                </div>
+                <div class="card-body">
+                    <p>더 깊이 있는 분석과 무제한 기능을 경험하세요.</p>
+                    <ul>
+                        <li><span class="check-icon">✔</span> <strong>무제한</strong> AI 꿈 분석</li>
+                        <li><span class="check-icon">✔</span> <strong>심층</strong> 심리 분석 리포트</li>
+                        <li><span class="check-icon">✔</span> 꿈 기록 및 패턴 분석</li>
+                        <li><span class="check-icon">✔</span> 광고 없이 모든 콘텐츠 이용</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-primary">Pro 플랜 시작하기</button>
+                </div>
             </div>
-        </section>
 
+            <!-- Premium Plan -->
+            <div class="price-card">
+                <div class="card-header">
+                    <h3>Premium</h3>
+                    <p class="price">&#x20A9;29,900<span>/ 월</span></p>
+                </div>
+                <div class="card-body">
+                    <p>전문가와 함께하는 최고의 꿈 분석 솔루션입니다.</p>
+                    <ul>
+                        <li><span class="check-icon">✔</span> Pro 플랜의 모든 기능</li>
+                        <li><span class="check-icon">✔</span> <strong>전문가 1:1 꿈 해석 세션 (월 1회)</strong></li>
+                        <li><span class="check-icon">✔</span> 우선 고객 지원</li>
+                        <li><span class="check-icon">✔</span> 새로운 기능 우선 체험</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-secondary">Premium 플랜 시작하기</button>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2023 AI 꿈 해몽. All rights reserved.</p>
-        <a href="privacy.html">개인정보처리방침</a>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 AI 드림캐쳐. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="privacy.html">개인정보처리방침</a></li>
+                    <li><a href="about.html">서비스 소개</a></li>
+                </ul>
+            </nav>
+        </div>
     </footer>
-
     <script src="main.js"></script>
 </body>
 </html>
